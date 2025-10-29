@@ -1,0 +1,607 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #222;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 100px; /* Espacio entre contenedores */
+}
+
+/* -------- BOTONES -------- */
+.add,
+.subscribe-btn {
+    background-color: #7b3e2b;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.add {
+    margin-top: 10px;
+}
+
+.subscribe-btn {
+    font-weight: 600;
+}
+
+/* =========================================
+    CONTENEDOR 1
+   (Header y Hero principal)
+========================================= */
+.contenedor1 {
+    width: 100%;
+    background-color: #f7f7f7;
+}
+
+/* --- HEADER --- */
+header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 80px;
+    
+}
+
+header nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+   
+}
+
+header nav a.activo {
+    color: #7b3e2b;
+    border-bottom: 2px solid #7b3e2b;
+}
+
+/* --- HERO --- */
+.hero {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative;
+    padding: 50px;
+    right: 2px;
+}
+
+.hero img {
+    width: 650px;
+}
+
+.hero .texto h1 {
+    font-size: 2.5em;
+    line-height: 1.2;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.hero .texto h2 {
+    line-height: 1.3;
+    color: #111;
+}
+
+.hero .texto .destacado {
+    font-weight: 900;
+    display: block;
+    line-height: 1.0;
+}
+
+.hero .texto-repetido span {
+    display: block;
+    font-size: 4em;
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -3px;
+    color: #222;
+    
+    
+}
+/* =========================================
+    CONTENEDOR 2 MEJORADO
+========================================= */
+
+.contenedor2 {
+  width: 100%;
+  background-color: #fff;
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- Categorías --- */
+.categorias {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+
+.categorias a {
+  text-decoration: none;
+  color: #444;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.categorias a.activo {
+  color: #5d4037;
+  font-weight: 700;
+}
+
+.categorias a.activo::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  bottom: -6px;
+  left: 0;
+  background-color: #5d4037;
+  border-radius: 2px;
+}
+
+/* --- Producto principal --- */
+.producto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 85%;
+  max-width: 1200px;
+}
+
+/* --- Lado izquierdo: círculo de sabores --- */
+.sabores {
+  position: relative;
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sabores .main-cup {
+  width: 500px;
+  z-index: 10;
+  position: relative;
+}
+
+.sabores .circle {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 10px solid transparent;
+  border-radius: 50%;
+  animation: rotate 18s linear infinite;
+}
+
+
+.sabor img {
+  width: 80px;
+  transition: transform 0.3s;
+}
+
+.sabor img:hover {
+  transform: scale(1.1);
+}
+
+.sabor p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 5px;
+}
+
+.detalle {
+  width: 45%;
+}
+
+.detalle h2 {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.detalle .rating {
+  color: #ffc107;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.detalle .precio {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: #5d4037;
+  margin-bottom: 15px;
+}
+
+.detalle p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* --- Controles cantidad y botón --- */
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cantidad-selector {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.cantidad-selector button {
+  background: #f8f8f8;
+  border: none;
+  padding: 10px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cantidad-selector button:hover {
+  background-color: #eee;
+}
+
+.cantidad-selector span {
+  padding: 10px 15px;
+  font-weight: bold;
+}
+
+.add-to-cart {
+  background-color: #e8c89b;
+  color: #5d4037;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+  background-color: #d1b48e;
+}
+
+/* =========================================
+    CONTENEDOR 3
+   (Proceso de elaboración)
+========================================= */
+
+    .contenedor3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .texto {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 20px;
+    }
+
+    .texto h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .texto p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .tarjetas {
+      flex: 2;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .tarjeta {
+      background-color: #3a241a;
+      color: white;
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      width: 220px;
+    }
+
+    .tarjeta:nth-child(2) {
+      background-color: #c88a4a;
+      color: #2b2b2b;
+    }
+
+    .tarjeta i {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .tarjeta p {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0;
+    }
+/* --- CONTENEDOR 4 --- */
+    .contenedor4 {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .contenedor4 h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+
+    .productos {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+      width: 250px;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 60%;
+      width: 100%;
+      background-color: #3a241a;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      z-index: 0;
+    }
+
+    .product-img {
+      width: 180px;
+      position: relative;
+      z-index: 2;
+      margin-top: 20px;
+    }
+
+    .label {
+      background-color: #c88a4a;
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      position: relative;
+      z-index: 3;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .card-info {
+      background-color: #fff;
+      padding: 20px;
+      border-top-left-radius: 25px;
+      border-top-right-radius: 25px;
+      margin-top: -30px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .card-info p {
+      font-size: 14px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2b2b2b;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background-color: #3a241a;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #c88a4a;
+    }
+
+/* =========================================
+   CONTENEDOR 5 - SUSCRIPCIÓN MODERNA
+========================================= */
+.contenedor5 {
+  width: 100%;
+  background-color: #f9f8f6;
+  padding: 80px 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.suscripcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  width: 100%;
+  gap: 60px;
+}
+
+.texto-suscripcion {
+  flex: 1;
+  max-width: 500px;
+}
+
+.texto-suscripcion h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.texto-suscripcion p {
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.formulario {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #3b2316;
+  width: fit-content;
+}
+
+.formulario input[type="email"] {
+  padding: 14px 18px;
+  border: none;
+  background-color: #3b2316;
+  color: #fff;
+  outline: none;
+  width: 240px;
+}
+
+.formulario input::placeholder {
+  color: #ccc;
+}
+
+.subscribe-btn {
+  background-color: #e2a35b;
+  color: #000;
+  border: none;
+  padding: 14px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.subscribe-btn:hover {
+  background-color: #cf8e46;
+}
+
+.imagen-suscripcion {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.imagen-suscripcion img {
+  width: 450px;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* =========================================
+    CONTENEDOR 6
+   (Footer)
+========================================= */
+.contenedor6 {
+    width: 100%;
+    background-color: #3b2316;
+    color: #fff;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-miltons {
+    max-width: 400px;
+}
+
+.info-miltons h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #d6a36d;
+}
+
+.info-miltons p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.secciones-footer {
+    display: flex;
+    flex-direction: column;
+}
+
+.secciones-footer h3 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.secciones-footer a,
+.secciones-footer p {
+    text-decoration: none;
+    color: #ccc;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.secciones-footer a:hover {
+    color: #d6a36d;
+}
+
+.copyright {
+    text-align: center;
+    padding: 20px;
+    background-color: #2e1b12;
+    border-top: 1px solid #555;
+}
+
+.copyright p {
+    font-size: 0.8rem;
+    color: #aaa;
+}
